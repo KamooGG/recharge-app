@@ -3,24 +3,32 @@ import { AuthRequest, AuthResponse } from "../types";
 import { saveToken } from "./storage";
 
 // Obtiene la URL base de la API desde las variables de entorno.
-// Esto permite que la aplicación sea configurable según el entorno (desarrollo, producción, etc.).
+// Permite configurar la dirección de la API según el entorno (desarrollo, producción, etc.).
 const baseURL = import.meta.env.VITE_API_BASE_URL as string;
 
 /**
  * Función para realizar el proceso de login/autenticación.
- * Envía una petición POST a la API con las credenciales proporcionadas o, si no se especifican,
- * utiliza las credenciales por defecto definidas en las variables de entorno.
+ * Envía una petición POST a la API con las credenciales proporcionadas.
  * Si la autenticación es exitosa, guarda el token y su expiración en el almacenamiento local.
  *
  * @param req - Objeto parcial con los datos de autenticación (usuario, contraseña, comercio).
  * @returns La respuesta de la API con los datos de autenticación.
  */
-export async function login(req?: Partial<AuthRequest>) {
-    // Construye el payload de autenticación usando los datos recibidos o los valores por defecto.
+export async function login(req: Partial<AuthRequest>) {
+    // Valida que se hayan ingresado usuario, contraseña y comercio.
+    if (
+        !req?.username ||
+        !req?.password ||
+        typeof req?.commerce === "undefined"
+    ) {
+        throw new Error("Debes ingresar usuario, contraseña y commerce.");
+    }
+
+    // Construye el objeto de autenticación con los datos recibidos.
     const payload: AuthRequest = {
-        username: req?.username ?? import.meta.env.VITE_USERNAME,
-        password: req?.password ?? import.meta.env.VITE_PASSWORD,
-        commerce: Number(req?.commerce ?? import.meta.env.VITE_COMMERCE),
+        username: req.username,
+        password: req.password,
+        commerce: Number(req.commerce),
     };
 
     // Realiza la petición POST a la API de autenticación.
