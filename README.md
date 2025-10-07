@@ -1,5 +1,4 @@
-# Puntored – Recargas (React + TypeScript + Vite)
-
+# Puntored – Recargas
 Frontend que implementa el **módulo de recargas móviles** para el caso Puntored. Incluye autenticación con token *Bearer*, consulta de proveedores, compra de recargas, ticket/resumen y un histórico persistido en `localStorage`. La UI usa **BEM**, tipografía **Exo**, y colores de marca **rosa `#f10a80`** y **negro `#373737`**. Diseño **responsive** con **menú hamburguesa** en móviles.
 
 ---
