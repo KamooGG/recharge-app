@@ -2,11 +2,9 @@
 
 Frontend que implementa el **módulo de recargas móviles** para el caso Puntored. Incluye autenticación con token *Bearer*, consulta de proveedores, compra de recargas, ticket/resumen y un histórico persistido en `localStorage`. La UI usa **BEM**, tipografía **Exo**, y colores de marca **rosa `#f10a80`** y **negro `#373737`**. Diseño **responsive** con **menú hamburguesa** en móviles.
 
-> Este README describe la versión con estilos BEM y mejoras de UX en móvil (hamburguesa)
-
 ---
 
-## ✨ Características
+## Características
 - **Auth** (`POST /auth`): login y almacenamiento de token + expiración.
 - **Proveedores** (`POST /recharge/find-suppliers`): lista de operadores (filtrables a móviles).
 - **Compra** (`POST /recharge/buy`): recarga con validaciones y **ticket**.
@@ -26,7 +24,7 @@ Frontend que implementa el **módulo de recargas móviles** para el caso Puntore
 
 ---
 
-## 📦 Estructura
+## Estructura
 ```
 puntored-recargas/
 ├─ .env               # credenciales de ejemplo (ver variables)
@@ -65,14 +63,14 @@ puntored-recargas/
 
 ---
 
-## 🛠️ Requisitos & Stack
+## Requisitos & Stack
 - Node 18+ (recomendado), pnpm / npm / yarn
 - React 18, TypeScript 5, Vite 5
 - TailwindCSS 3, Axios 1, Zod 3, React Router 6, Sonner
 
 ---
 
-## 🚀 Uso rápido
+## Uso rápido
 ```bash
 pnpm i                   # o npm i / yarn
 cp .env.example .env     # ya viene un .env de ejemplo
@@ -82,7 +80,7 @@ App en: http://localhost:5173
 
 ---
 
-## 🔐 Autenticación
+## Autenticación
 - **Login**: `POST /auth` con `{ username, password, commerce }`.
 - Guarda `token` (Bearer) y `expiration` en `localStorage`.
 - Interceptor Axios añade `Authorization: Bearer <token>`.
@@ -103,7 +101,7 @@ En `src/routes.tsx` se respeta esta bandera para permitir navegación sin token.
 
 ---
 
-## 📱 UI y Estilos
+## UI y Estilos
 - **Sin modo oscuro**. Paleta clara con `--color-primary:#f10a80` y `--color-text:#373737`.
 - **Fuente**: Exo (cargada en `index.html`).
 - **BEM** en `src/styles/index.css`:
@@ -115,72 +113,7 @@ En `src/routes.tsx` se respeta esta bandera para permitir navegación sin token.
 
 ---
 
-## 🔌 Endpoints usados
-Base URL:
-```
-https://services.preprodcxr.co/puntored/api/v1
-```
-
-- **Auth** – `POST /auth`
-- **Proveedores** – `POST /recharge/find-suppliers` (Header: `Authorization: Bearer <token>`)
-- **Compra** – `POST /recharge/buy` (Header: `Authorization: Bearer <token>`)
-
-### cURL de ejemplo
-```bash
-# 1) Auth
-curl -X POST "$BASE/auth" -H "Content-Type: application/json" -d '{
-  "username":"PRUEBACONEXRED",
-  "password":"08570ec8182cd305fb7ff895f1cc7301c1022e243c5e82e03a43b1b71f6ef339",
-  "commerce":539998
-}'
-
-# 2) Proveedores
-curl -X POST "$BASE/recharge/find-suppliers"   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{
-  "pointOfSale":"271826"
-}'
-
-# 3) Compra
-curl -X POST "$BASE/recharge/buy"   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{
-  "pointOfSale":271826,
-  "terminal":"383149",
-  "transactionalPassword":"123456",
-  "number":"3183372233",
-  "amount":1000,
-  "trace":"<uuid>",
-  "productCode":"668",
-  "Ciudad":"110001"
-}'
-```
-
----
-
-## 🔧 Variables de entorno
-Archivo `.env`/`.env.example`:
-
-```
-VITE_API_BASE_URL=https://services.preprodcxr.co/puntored/api/v1
-VITE_USERNAME=PRUEBACONEXRED
-VITE_PASSWORD=08570ec8182cd305fb7ff895f1cc7301c1022e243c5e82e03a43b1b71f6ef339
-VITE_COMMERCE=539998
-VITE_POINT_OF_SALE=271826
-VITE_TERMINAL=383149
-VITE_TX_PASSWORD=123456
-# Opcional: saltarse guard de rutas para revisar pantallas sin login
-# VITE_BYPASS_AUTH=true
-```
-
----
-
-## 🧩 Reglas de negocio & Validaciones
-- **Teléfono**: `^\d{{10}}$` y empieza en **3**.
-- **Monto**: entero `1000..100000`.
-- **Proveedor**: se recomienda filtrar a **operadores móviles** (CLARO `266`, TIGO `652`, MOVISTAR `668`, WOM `737`, VIRGIN `906`, FLASH `234`, ÉXITO `235`, IYO `920`).
-
-> *Nota:* en la UI los botones de proveedor marcan el seleccionado con `c-btn--primary` (fondo rosa, texto blanco).
-
----
-
-## 🧭 Rutas
+## Rutas
 - `/login` – formulario de autenticación. La navbar **oculta** Recargas/Histórico aquí.
 - `/recharge` – formulario de recarga, validaciones y ticket.
 - `/history` – tabla con fecha, teléfono, proveedor (código) y valor.
@@ -189,7 +122,7 @@ Protección por token (o `VITE_BYPASS_AUTH=true`).
 
 ---
 
-## 🚀 Build & Deploy
+## Build & Deploy
 ```bash
 pnpm build
 pnpm preview
@@ -199,15 +132,13 @@ pnpm preview
 
 ---
 
-## 🗺️ Roadmap (ideas)
+## Roadmap (ideas)
 - Persistir ticket completo en histórico (PDF/imagen opcional).
 - Paginación/scroll virtual del histórico.
-- Internacionalización (i18n) y accesibilidad adicional (focus management en modales).
-- Manejo de refresh/renew de token.
-- Tests de integración (cuando se re‑activen).
+- Tests de integración.
 
 ---
 
-## 👤 Autor & Licencia
+## Autor & Licencia
 Hecho para la **prueba técnica Puntored**. Uso educativo/demostrativo.
 © 2025.
